@@ -1,0 +1,3 @@
+export const SLACK_CLIENT_ID = "9170660682467.9172719292486";
+export const SLACK_CLIENT_SECRET = "15d8da84373efba5ceacc411ca2b4890";
+export const SLACK_SIGNING_SECRET = "6b270e84292bdcc40f1da8d6de1bb61e";

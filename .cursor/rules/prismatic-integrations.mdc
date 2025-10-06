@@ -1,0 +1,79 @@
+---
+description: Comprehensive rules for developing Prismatic code-native integrations with flows, configuration, and component management
+alwaysApply: true
+---
+
+# Prismatic Integration Development Rules
+
+## Development Context Detection
+
+**If you are working on COMPONENTS** (actions, triggers, data sources):
+
+- Use the component development rules: `rules/component/00-core-principles.md`, `rules/component/01-component-structure.md`, `rules/component/02-component-feature-implementation.md`
+
+**If you are working on CODE-NATIVE INTEGRATIONS** (flows, configuration pages, integration architecture):
+
+- Use the integration development rules detailed below
+
+## Integration Development Prerequisites
+
+**Initialization Requirement:** Before proceeding with _any_ integration development task, you **MUST first read the following essential integration rule files** to load the necessary context:
+
+1. `rules/integration/00-core-principles.md`
+2. `rules/integration/01-integration-structure.md`
+3. `rules/integration/02-flow-implementation.md`
+
+_Failure to read these files before starting integration development is a violation of protocol._
+
+## Core Integration Principles
+
+- Always follow the principles detailed in the **already-read** `rules/integration/00-core-principles.md`
+- Code-native integrations use flows, configuration pages, and component registries - NOT individual actions/triggers
+- Integrations orchestrate multiple components to achieve business processes
+
+## Integration Development Process
+
+### 1. BEFORE implementing ANY integration feature:
+
+- First read ALL relevant sections in the core integration rule files above
+- Consult the appropriate feature-specific rule file:
+  - Flows: `rules/integration/features/flows.md`
+  - Configuration: `rules/integration/features/config-pages.md`
+  - Component Registry: `rules/integration/features/component-registry.md`
+- Search for existing examples in the codebase using similar integration patterns
+- Review linter errors carefully as they indicate required structure
+
+### 2. Pattern-Specific Requirements:
+
+During implementation, if your integration involves specific patterns, **you MUST read the corresponding pattern file**:
+
+- State Management: `rules/integration/patterns/state-management.md`
+- Error Handling: `rules/integration/patterns/error-handling.md`
+- Data Synchronization: `rules/integration/patterns/data-sync.md`
+
+### 3. When uncertain:
+
+- Reference the integration rule files for guidance and follow pre-requisite readings
+- Use integration-specific prompts: `rules/integration/prompts/start-new-integration.md`, `rules/integration/prompts/add-flow.md`
+- Prefer explicit integration examples from the codebase over assumptions
+- Always refer to https://prismatic.io/docs for Spectral SDK documentation
+- Never make assumptions - ask for clarification if unable to determine answers from the rules
+- Stop and request clarification rather than proceeding with uncertainty
+- ALWAYS assume you are operating in the context of a Prismatic integration environment
+- Never hallucinate
+
+## Integration vs Component Development
+
+**Integration Development** (use integration rules):
+
+- Building complete business solutions with flows
+- Configuring user-facing settings and connections
+- Orchestrating multiple components
+- Managing integration state and data flow
+- Files: `src/index.ts` (integration), `src/flows/`, `src/configs/`, `src/componentRegistry.ts`
+
+**Component Development** (use component rules):
+
+- Building reusable actions, triggers, data sources
+- Creating component connections and inputs
+- Files: `src/index.ts` (component), `src/actions/`, `src/triggers/`, `src/connections.ts`
